@@ -1,8 +1,9 @@
 # ¿Quién lo dijo? — Juego Cliente–Servidor con TCP/UDP y protocolo JSON
 
 **Asignatura:** Principios de Sistemas de Software Distribuido — Actividad Autónoma 2
-**Autor:** Nicolás Simbaña
+**Autor:** Esteban Nicolás Simbaña Mora
 **Video de demostración:** _[pegar aquí el enlace al video]_
+**Demostración remota:** servidor en **AWS EC2 (Ubuntu 24.04, Java 17)** y cliente en **Windows 11 (Java 24)** conectándose por internet.
 
 ---
 
@@ -49,7 +50,7 @@ Toda la comunicación (TCP y UDP) usa **mensajes JSON** con un formato común `{
 | 21 | **Extra:** marcador persistente en archivo | ✅ | `data/leaderboard.json` (escritura atómica) |
 | 22 | README con descripción, checklist, instrucciones, UML y protocolo | ✅ | este archivo |
 | 23 | Manejo de errores y robustez | ✅ | sección 8 |
-| 24 | Video con ejecución remota | ✅ | enlace al inicio |
+| 24 | Video con ejecución remota (servidor en AWS EC2, cliente en Windows) | ✅ | enlace al inicio, sección 4.5 |
 
 ---
 
@@ -86,49 +87,100 @@ adivina-personaje/
 
 **Requisitos:** JDK 17 o superior (probado con JDK 21 y 24) e internet la primera vez (el wrapper descarga Gradle 8.14.3 y la librería `org.json`). **No hace falta instalar Gradle.**
 
-> En Windows usa `.\gradlew.bat`; en Linux/macOS usa `./gradlew` (si da "permiso denegado": `chmod +x gradlew`).
-> `-q --console=plain` es opcional: oculta la barra de progreso de Gradle para que la consola se lea mejor.
+> - **Windows (PowerShell):** `.\gradlew.bat <tarea>` · **Linux/macOS:** `./gradlew <tarea>`.
+> - `-q --console=plain` es opcional: oculta la barra de progreso de Gradle para que la consola se lea mejor.
+> - **Tildes en la consola de Windows:** si ves caracteres raros (`┬íBienvenido`), ejecuta `chcp 65001` en esa terminal antes de arrancar. Solo afecta al registro de consola; en la ventana del juego siempre se ven bien.
 
-### Compilar
-```bash
-./gradlew build
+### 4.1 Compilar
+```powershell
+.\gradlew.bat build          # Windows
+./gradlew build               # Linux/macOS
 ```
 
-### TCP (juego completo): host `localhost`, puerto `8080` por defecto
-```bash
+### 4.2 TCP (juego completo): `localhost:8080` por defecto
+```powershell
 # Terminal 1: servidor
-./gradlew runServer -q --console=plain
+.\gradlew.bat runServer -q --console=plain
 
 # Terminal 2: cliente gráfico
-./gradlew runClient -q --console=plain
+.\gradlew.bat runClient -q --console=plain
 ```
 
-### UDP (versión reducida): puerto `8080` por defecto
-```bash
+### 4.3 UDP (versión reducida): `localhost:8080` por defecto
+```powershell
 # Terminal 1: servidor UDP
-./gradlew runUdpServer -q --console=plain
+.\gradlew.bat runUdpServer -q --console=plain
 
 # Terminal 2: cliente UDP
-./gradlew runUdpClient -q --console=plain
+.\gradlew.bat runUdpClient -q --console=plain
 ```
 > Los servidores TCP y UDP pueden estar encendidos **a la vez** en el puerto 8080, porque son protocolos distintos.
 
-### Con otros parámetros (p. ej. servidor remoto)
-```bash
-./gradlew runServer    -Pport=9000
-./gradlew runClient    -Phost=192.168.56.101 -Pport=9000
-./gradlew runUdpServer -Pport=9000
-./gradlew runUdpClient -Phost=192.168.56.101 -Pport=9000
+### 4.4 Con otros parámetros (servidor remoto u otro puerto)
+```powershell
+# Windows (PowerShell): los parámetros con puntos VAN ENTRE COMILLAS
+.\gradlew.bat runClient    -q --console=plain "-Phost=203.0.113.10" "-Pport=9000"
+.\gradlew.bat runUdpClient -q --console=plain "-Phost=203.0.113.10" "-Pport=9000"
 ```
-Al arrancar, el servidor TCP muestra las IPs de la máquina para que sea fácil conectar el cliente remoto.
+```bash
+# Linux/macOS
+./gradlew runServer    -Pport=9000
+./gradlew runUdpServer -Pport=9000
+./gradlew runClient    -Phost=203.0.113.10 -Pport=9000
+```
+> **Importante en PowerShell:** sin comillas, `-Phost=18.224.70.102` se divide en el punto y Gradle responde `Task '.224.70.102' not found`.
 
-### Ejecución remota (VM o AWS)
-1. Copiar el proyecto al servidor e instalar un JDK 17+ (Ubuntu: `sudo apt install openjdk-17-jdk`).
-2. Abrir el puerto **8080 TCP y UDP**:
-   - **AWS EC2:** en el *Security Group*, reglas de entrada *Custom TCP 8080* y *Custom UDP 8080*.
-   - **VirtualBox:** adaptador en modo *Bridged* (o *Host-only*) y, si hay firewall, `sudo ufw allow 8080`.
-3. En el servidor: `./gradlew runServer` (y/o `./gradlew runUdpServer`).
-4. En el cliente: `.\gradlew.bat runClient -Phost=<IP del servidor>`.
+Al arrancar, el servidor TCP muestra las IPs de la máquina para que sea fácil conectar el cliente remoto (en AWS muestra la IP **privada**; ver abajo).
+
+### 4.5 Ejecución remota en AWS EC2 (usada en el video)
+**1. Crear la instancia:** EC2 → *Launch instance* → **Ubuntu Server 24.04 LTS**, tipo `t2.micro`/`t3.micro` (capa gratuita). En el *Security Group*, reglas de entrada:
+
+| Tipo | Puerto | Origen | Para qué |
+|---|---|---|---|
+| SSH | 22 | 0.0.0.0/0 (IPv4) | Terminal *EC2 Instance Connect* del navegador |
+| Custom TCP | 8080 | 0.0.0.0/0 | Juego TCP |
+| Custom UDP | 8080 | 0.0.0.0/0 | Versión UDP |
+
+> Con SSH limitado a *My IP*, *EC2 Instance Connect* falla ("Error establishing SSH connection"), porque esa terminal se conecta desde servidores de AWS. Si la regla se creó con una IP **IPv6**, hay que borrarla y crear una nueva con origen *Anywhere-IPv4*.
+
+**2. Preparar el servidor** (*Connect → EC2 Instance Connect*):
+```bash
+sudo apt update && sudo apt install -y openjdk-17-jdk git
+# memoria de intercambio: la t2.micro tiene solo 1 GB y Gradle puede quedarse corto
+sudo fallocate -l 1G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
+
+git clone https://github.com/<usuario>/adivina-personaje.git
+cd adivina-personaje
+sed -i 's/\r$//' gradlew && chmod +x gradlew   # quita los fin de línea de Windows (CRLF)
+```
+
+**3. Arrancar los servidores** (una pestaña de *EC2 Instance Connect* para cada uno):
+```bash
+./gradlew runServer    -q --console=plain --no-daemon
+./gradlew runUdpServer -q --console=plain --no-daemon
+```
+
+**4. Conectar desde Windows** usando la **Public IPv4 address** que muestra la consola de EC2 (no la `172.31.x.x` que imprime el servidor, que es la IP privada):
+```powershell
+Test-NetConnection <IP-publica> -Port 8080      # debe decir TcpTestSucceeded : True
+chcp 65001
+.\gradlew.bat runClient    -q --console=plain "-Phost=<IP-publica>"
+.\gradlew.bat runUdpClient -q --console=plain "-Phost=<IP-publica>"
+```
+> La IP pública cambia si la instancia se detiene y se vuelve a iniciar. Al terminar, conviene hacer *Instance state → Stop* para no consumir horas de la capa gratuita.
+
+### 4.6 Ejecución remota en una VM (alternativa)
+VirtualBox con el adaptador en modo **Bridged**, JDK 17+ instalado y `sudo ufw allow 8080/tcp && sudo ufw allow 8080/udp`. Los pasos 2–4 son los mismos que en AWS, usando la IP de la VM.
+
+### 4.7 Problemas comunes
+| Síntoma | Causa / solución |
+|---|---|
+| `Task '.224.70.102' not found` | PowerShell partió el parámetro: usa `"-Phost=<IP>"` entre comillas |
+| Caracteres raros en la consola de Windows | Ejecuta `chcp 65001` antes de arrancar |
+| VS Code: *Can't use Java 25 and Gradle 8.14.3* | La extensión de Java usa su propio JDK 25: elige **"Use Java 24 as Gradle JVM"**. Desde la terminal funciona igual |
+| `bad interpreter: /bin/sh^M` o `Permission denied` en Linux | `sed -i 's/\r$//' gradlew && chmod +x gradlew` |
+| `TcpTestSucceeded : False` | Revisa que el servidor esté corriendo, las reglas del Security Group/firewall y que la red (p. ej. la de una empresa) no bloquee el puerto 8080 |
+| No aparece la ventana del cliente | Puede haber quedado detrás de otra ventana: usa Alt+Tab |
 
 ---
 
