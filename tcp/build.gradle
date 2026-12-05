@@ -1,0 +1,29 @@
+// Implementacion COMPLETA con TCP.
+//   gradlew runServer                      (puerto 8080 por defecto)
+//   gradlew runClient                      (localhost:8080 por defecto)
+//   gradlew runServer -Pport=9000
+//   gradlew runClient -Phost=192.168.1.50 -Pport=9000
+
+dependencies {
+    implementation project(':common')
+}
+
+tasks.register('runServer', JavaExec) {
+    group = 'tcp'
+    description = 'Inicia el servidor TCP del juego (puerto por defecto 8080)'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'tcp.server.GameServer'
+    workingDir = rootProject.projectDir   // para encontrar img/ y data/
+    standardInput = System.in
+    args argPort
+}
+
+tasks.register('runClient', JavaExec) {
+    group = 'tcp'
+    description = 'Inicia el cliente grafico TCP (localhost:8080 por defecto)'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'tcp.client.GameClient'
+    workingDir = rootProject.projectDir
+    standardInput = System.in
+    args argHost, argPort
+}

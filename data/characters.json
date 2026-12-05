@@ -1,0 +1,135 @@
+{
+  "_info": "Banco de personajes del juego. Cada personaje DEBE tener exactamente 4 frases (pistas) y una imagen existente. 'aliases' son otras respuestas aceptadas (sin tildes ni mayusculas). Puedes editar este archivo sin recompilar.",
+  "characters": [
+    {
+      "id": "ian_malcolm",
+      "name": "Ian Malcolm",
+      "movie": "Jurassic Park (1993)",
+      "image": "img/characters/ian_malcolm.jpg",
+      "aliases": ["malcolm", "ian", "dr malcolm", "doctor malcolm", "dr ian malcolm"],
+      "quotes": [
+        "La vida se abre camino.",
+        "Sus científicos estaban tan preocupados por saber si podían hacerlo, que no se detuvieron a pensar si debían hacerlo.",
+        "Dios, odio tener razón todo el tiempo.",
+        "¡Hay que ir más rápido!"
+      ]
+    },
+    {
+      "id": "john_hammond",
+      "name": "John Hammond",
+      "movie": "Jurassic Park (1993)",
+      "image": "img/characters/john_hammond.jpg",
+      "aliases": ["hammond", "john", "senor hammond", "sr hammond"],
+      "quotes": [
+        "Bienvenidos a Jurassic Park.",
+        "No reparamos en gastos.",
+        "Todos los grandes parques temáticos tuvieron problemas. Cuando abrió Disneyland en 1956, nada funcionaba.",
+        "Nuestros científicos han hecho cosas que nadie había hecho antes."
+      ]
+    },
+    {
+      "id": "stacker_pentecost",
+      "name": "Stacker Pentecost",
+      "movie": "Pacific Rim (2013)",
+      "image": "img/characters/stacker_pentecost.jpg",
+      "aliases": ["pentecost", "stacker", "mariscal pentecost", "marshal pentecost"],
+      "quotes": [
+        "¡Hoy cancelamos el apocalipsis!",
+        "Hoy, al borde de nuestra esperanza, al final de nuestro tiempo, elegimos creer no solo en nosotros, sino en los demás.",
+        "Nunca vuelvas a tocarme.",
+        "El mundo se está acabando. ¿Dónde prefieres morir? ¿Aquí, o en un Jaeger?"
+      ]
+    },
+    {
+      "id": "raleigh_becket",
+      "name": "Raleigh Becket",
+      "movie": "Pacific Rim (2013)",
+      "image": "img/characters/raleigh_becket.jpg",
+      "aliases": ["raleigh", "becket", "raleigh beckett", "beckett"],
+      "quotes": [
+        "Para combatir monstruos, creamos nuestros propios monstruos.",
+        "De niño miraba las estrellas buscando vida allá arriba. Resulta que miraba en la dirección equivocada.",
+        "Hay cosas que no puedes combatir. Si ves venir un huracán, te apartas del camino.",
+        "Pero dentro de un Jaeger, por fin puedes pelear contra el huracán. Y puedes ganar."
+      ]
+    },
+    {
+      "id": "kermit",
+      "name": "Kermit",
+      "movie": "Los Muppets",
+      "image": "img/characters/kermit.jpg",
+      "aliases": ["la rana rene", "rana rene", "rene", "kermit la rana", "rene la rana", "kermit the frog", "la rana kermit"],
+      "quotes": [
+        "¡Hola, hola! Aquí la rana, reportando.",
+        "La vida es como una película: escribe tu propio final. Sigue creyendo, sigue soñando.",
+        "¡Es el show de los Muppets, con nuestro invitado muy especial!",
+        "¡Yaaaaay! (agitando los brazos)"
+      ]
+    },
+    {
+      "id": "miss_piggy",
+      "name": "Miss Piggy",
+      "movie": "Los Muppets",
+      "image": "img/characters/miss_piggy.jpg",
+      "aliases": ["piggy", "peggy", "miss peggy", "la cerdita piggy", "cerdita piggy"],
+      "quotes": [
+        "¿Moi?",
+        "¡Hi-YAH!",
+        "Nunca comas más de lo que puedas levantar.",
+        "¡Oh, Kermie, querido!"
+      ]
+    },
+    {
+      "id": "shrek",
+      "name": "Shrek",
+      "movie": "Shrek (2001)",
+      "image": "img/characters/shrek.jpg",
+      "aliases": ["el ogro", "ogro"],
+      "quotes": [
+        "Los ogros son como las cebollas... ¡tienen capas!",
+        "¿Qué hacen en MI pantano?",
+        "Mejor afuera que adentro, siempre lo digo.",
+        "¿Crees que con ese castillo tan grande está compensando algo?"
+      ]
+    },
+    {
+      "id": "burro",
+      "name": "Burro",
+      "movie": "Shrek (2001)",
+      "image": "img/characters/burro.jpg",
+      "aliases": ["asno", "donkey", "el burro", "el asno"],
+      "quotes": [
+        "¿Ya llegamos?",
+        "¡Escógeme a mí! ¡Escógeme a mí!",
+        "¡Y en la mañana, preparo waffles!",
+        "¿Sabes a quién le gustan las capas? ¡A todo el mundo le gustan los pasteles!"
+      ]
+    },
+    {
+      "id": "cesar",
+      "name": "César",
+      "movie": "El planeta de los simios (2011-2017)",
+      "image": "img/characters/cesar.jpg",
+      "aliases": ["cesar", "caesar"],
+      "quotes": [
+        "¡NO!",
+        "Simios juntos, fuertes.",
+        "Simio no mata simio.",
+        "César está en casa."
+      ]
+    },
+    {
+      "id": "george_taylor",
+      "name": "George Taylor",
+      "movie": "El planeta de los simios (1968)",
+      "image": "img/characters/george_taylor.jpg",
+      "aliases": ["taylor", "george", "coronel taylor", "astronauta taylor"],
+      "quotes": [
+        "¡Quítame tus apestosas patas de encima, maldito simio asqueroso!",
+        "¡Es un manicomio! ¡Un manicomio!",
+        "No puedo dejar de pensar que en algún lugar del universo tiene que haber algo mejor que el hombre.",
+        "¡Maniáticos! ¡Lo hicieron volar! ¡Malditos sean todos!"
+      ]
+    }
+  ]
+}

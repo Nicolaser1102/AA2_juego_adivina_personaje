@@ -1,0 +1,8 @@
+.gradle/
+build/
+*/build/
+*.class
+.idea/
+.vscode/
+*.iml
+data/leaderboard.json.tmp

@@ -1,0 +1,34 @@
+// Configuracion comun para todos los modulos (common, tcp, udp).
+// Valores por defecto de la actividad: host = localhost, puerto = 8080.
+// Se pueden cambiar con -Phost=<ip> y -Pport=<puerto>.
+
+ext {
+    defaultHost = 'localhost'
+    defaultPort = '8080'
+    jsonVersion = '20250517'
+}
+
+subprojects {
+    apply plugin: 'java'
+
+    repositories {
+        mavenCentral()
+    }
+
+    // Compila para Java 17 aunque se use un JDK mas nuevo (24, 21...).
+    // Asi el servidor tambien corre en una VM / AWS con Java 17 o superior.
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.release = 17
+    }
+
+    // Tildes y signos (¿, ñ) bien escritos en la consola de Gradle (Windows y Linux)
+    tasks.withType(JavaExec).configureEach {
+        jvmArgs '-Dstdout.encoding=UTF-8', '-Dstderr.encoding=UTF-8',
+                '-Dsun.stdout.encoding=UTF-8', '-Dsun.stderr.encoding=UTF-8'
+    }
+
+    // Lee -Phost y -Pport (o usa los valores por defecto)
+    ext.argHost = project.findProperty('host') ?: rootProject.ext.defaultHost
+    ext.argPort = project.findProperty('port') ?: rootProject.ext.defaultPort
+}

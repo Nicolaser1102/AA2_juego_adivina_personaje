@@ -1,0 +1,28 @@
+// Implementacion REDUCIDA con UDP: el cliente envia su nombre y el servidor responde con una imagen.
+//   gradlew runUdpServer                   (puerto 8080 por defecto)
+//   gradlew runUdpClient                   (localhost:8080 por defecto)
+//   gradlew runUdpClient -Phost=192.168.1.50 -Pport=9000
+
+dependencies {
+    implementation project(':common')
+}
+
+tasks.register('runUdpServer', JavaExec) {
+    group = 'udp'
+    description = 'Inicia el servidor UDP (puerto por defecto 8080)'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'udp.UdpServer'
+    workingDir = rootProject.projectDir
+    standardInput = System.in
+    args argPort
+}
+
+tasks.register('runUdpClient', JavaExec) {
+    group = 'udp'
+    description = 'Inicia el cliente grafico UDP (localhost:8080 por defecto)'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'udp.UdpClient'
+    workingDir = rootProject.projectDir
+    standardInput = System.in
+    args argHost, argPort
+}

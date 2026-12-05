@@ -1,0 +1,7 @@
+// Proyecto multi-modulo:
+//   common -> GUI del codigo base (ClientGui, PicturePanel, OutputPanel, GridMaker) + utilidades de red/JSON
+//   tcp    -> implementacion completa del juego con TCP
+//   udp    -> implementacion reducida con UDP (nombre -> imagen)
+rootProject.name = 'adivina-personaje'
+
+include 'common', 'tcp', 'udp'

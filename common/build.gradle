@@ -1,0 +1,16 @@
+// Modulo compartido: GUI del codigo base + utilidades de red y JSON.
+apply plugin: 'java-library'
+
+dependencies {
+    api "org.json:json:${rootProject.ext.jsonVersion}"
+}
+
+// Herramienta del codigo base para cortar una imagen en una cuadricula.
+// Uso: gradlew :common:runMaker --args="img/win.jpg 2"
+tasks.register('runMaker', JavaExec) {
+    group = 'common'
+    description = 'Corta una imagen en una cuadricula NxN (GridMaker del codigo base)'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'common.gui.GridMaker'
+    workingDir = rootProject.projectDir
+}
