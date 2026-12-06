@@ -100,7 +100,7 @@ adivina-personaje/
 ### 4.2 TCP (juego completo): `localhost:8080` por defecto
 ```powershell
 # Terminal 1: servidor
-.\gradlew.bat runServer -q --console=plain
+.\gradlew.bat runServer -q --console=plain --no-daemon
 
 # Terminal 2: cliente gráfico
 .\gradlew.bat runClient -q --console=plain
@@ -109,7 +109,7 @@ adivina-personaje/
 ### 4.3 UDP (versión reducida): `localhost:8080` por defecto
 ```powershell
 # Terminal 1: servidor UDP
-.\gradlew.bat runUdpServer -q --console=plain
+.\gradlew.bat runUdpServer -q --console=plain --no-daemon
 
 # Terminal 2: cliente UDP
 .\gradlew.bat runUdpClient -q --console=plain
